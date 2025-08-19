@@ -1,0 +1,35 @@
+category Application {
+  asset APP31WebApplicationsAndWebServices_R2 {
+    | G023UnauthorizedAccessToITSystems_APP31 [Exponential(0.1)]
+      -> Compromised
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP31 [Exponential(0.1)]
+      -> Compromised
+    | G036IdentityTheft_APP31 [Exponential(0.1)]
+      -> Compromised
+    | G043AttackWithSpeciallyCraftedMessages_APP31 [Exponential(0.1)]
+      -> Compromised
+    | Compromised
+      -> webserver.G021ManipulationOfHardwareOrSoftware_APP32,
+         browser.G039Malware_APP12,
+         officeapp.G039Malware_APP11,
+         emailserver.G039Malware_APP53
+
+    # APP31_A1Authentication_B [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP31,
+         G036IdentityTheft_APP31
+    # APP31_A4ControlledIntegrationOfFilesAndContent_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP31,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP31,
+         G043AttackWithSpeciallyCraftedMessages_APP31
+    # APP31_A7ProtectionAgainstUnauthorizedAutomatedUse_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP31,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP31
+    # APP31_A11SecureConfigurationOfBackgroundSystems__S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP31,
+         G043AttackWithSpeciallyCraftedMessages_APP31
+    # APP31_A20UseOfWebApplicationFirewalls_H [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP31
+    # APP31_A12SecureHTTPConfigurationOfWebApplications_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP31
+  }
+}

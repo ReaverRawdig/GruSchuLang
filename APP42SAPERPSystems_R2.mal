@@ -1,0 +1,98 @@
+category Application {
+  asset APP42SAPERPSystems_R2 {
+    | G021ManipulationOfHardwareOrSoftware_APP42 [Exponential(0.1)]
+      -> Compromised
+    | G023UnauthorizedAccessToITSystems_APP42 [Exponential(0.1)]
+      -> Compromised
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP42 [Exponential(0.1)]
+      -> Compromised
+    | G039Malware_APP42 [Exponential(0.1)]
+      -> Compromised
+    | G043AttackWithSpeciallyCraftedMessages_APP42 [Exponential(0.1)]
+      -> Compromised
+
+    | Compromised
+      -> database.G023UnauthorizedAccessToITSystems_APP43
+
+    # APP42_A1SecureConfigurationOfTheSAPJavaStack_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP42,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP42,
+         G039Malware_APP42,
+         G043AttackWithSpeciallyCraftedMessages_APP42
+    # APP42_A2SecureConfigurationOfTheSAPAJavaStack_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP42,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP42,
+         G039Malware_APP42,
+         G043AttackWithSpeciallyCraftedMessages_APP42
+    # APP42_A3NetworkSecurity_B [Bernoulli(0.5)]
+      -> G043AttackWithSpeciallyCraftedMessages_APP42
+    # APP42_A4ProtectionOfStandardSAAPUSerIDs_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP42,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP42,
+         G039Malware_APP42,
+         G043AttackWithSpeciallyCraftedMessages_APP42
+    # APP42_A5ConfigurationAndProtectionOfSAPUSerAdministration_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP42,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP42,
+         G039Malware_APP42,
+         G043AttackWithSpeciallyCraftedMessages_APP42
+    # APP42_A6CreationAndImplementationOfAUSerAndAccessControlPolicy_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP42,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP42,
+         G039Malware_APP42,
+         G043AttackWithSpeciallyCraftedMessages_APP42
+    # APP42_A7ProtectionOfSAPDatabases_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP42,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP42,
+         G039Malware_APP42,
+         G043AttackWithSpeciallyCraftedMessages_APP42
+    # APP42_A8ProtectionOfTheSAPRFCInterface_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP42,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP42,
+         G039Malware_APP42,
+         G043AttackWithSpeciallyCraftedMessages_APP42
+    # APP42_A11SecureInstallationOfAnSAPERPSystem_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP42,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP42
+    # APP42_A14IdentificationOfCriticalSAPAuthorizations_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP42
+    # APP42_A15SecureConfigurationOfTheSAPRouter_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP42,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP42
+    # APP42_A16ImplementationOfSecurityRequirementsForTheWindowsOperatingSystem_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP42,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP42
+    # APP42_A17ImplementationOfSecurityRequirementsForTheUnixOperatingSystem_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP42,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP42
+    # APP42_A18DisablingInsecureCommunications_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_APP42,
+         G023UnauthorizedAccessToITSystems_APP42
+    # APP42_A19DefinitionOfSecurityPoliciesForUsers_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP42
+    # APP42_A20SecureSAPGUISettings_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP42
+    # APP42_A26ProtectionOfCustomersOwnCodeInTheSAPERPSystem_S_1 [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_APP42,
+         G023UnauthorizedAccessToITSystems_APP42,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP42,
+         G039Malware_APP42,
+         G043AttackWithSpeciallyCraftedMessages_APP42
+    # APP42_A27AuditingTheSAPERPSystem_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP42,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP42
+    # APP42_A30ImplementationOfContinousMonitoringOfSecuritySettings_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_APP42,
+         G023UnauthorizedAccessToITSystems_APP42,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP42,
+         G043AttackWithSpeciallyCraftedMessages_APP42
+    # APP42_A31ConfigurationOfSAPSingleSignOn_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP42
+    # APP42_A32RealTimeDetectionAndAlertsForIrregularProcesses_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_APP42,
+         G023UnauthorizedAccessToITSystems_APP42,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP42,
+         G039Malware_APP42,
+         G043AttackWithSpeciallyCraftedMessages_APP42
+  }
+}

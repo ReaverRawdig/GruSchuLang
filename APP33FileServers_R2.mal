@@ -1,0 +1,15 @@
+category Application {
+  asset APP33FileServers_R2 {
+    | G039Malware_APP33 [Exponential(0.1)]
+      -> Compromised
+    | Compromised
+      -> webserver.G021ManipulationOfHardwareOrSoftware_APP32,
+         database.G023UnauthorizedAccessToITSystems_APP43,
+         client.G039Malware_SYS21,
+         officeapp.G039Malware_APP11
+    # APP33_A3UseOfAntivirusPrograms_B [Bernoulli(0.5)]
+      -> G039Malware_APP33
+    # APP33_A12DataEncryption_H [Bernoulli(0.5)]
+      -> G039Malware_APP33
+  }
+}

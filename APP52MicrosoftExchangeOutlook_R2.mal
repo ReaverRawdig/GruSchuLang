@@ -1,0 +1,26 @@
+category Application {
+  asset APP52MicrosoftExchangeOutlook_R2 extends APP53GeneralEmailClientsAndServers_R2 {
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP52 [Exponential(0.1)]
+      -> Compromised
+    | G036IdentityTheft_APP52 [Exponential(0.1)]
+      -> Compromised
+
+    | Compromised
+      -> client.G023UnauthorizedAccessToITSystems_SYS21,
+         webapp.G023UnauthorizedAccessToITSystems_APP31,
+         browser.G023UnauthorizedAccessToITSystems_APP12,
+         emailserver.G039Malware_APP53
+
+    # APP52_A3AccessManagementAndAccessRights_B [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP52
+
+    # APP52_A10SecureConfigurationOfOutlook_S [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP52
+
+    # APP52_A11ProtectionOfCommunicationsBetweenExchangeSystems_S [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP52
+
+    # APP52_A12UsingOutlookAnywhereMapiOverHTTPAndOutlookOnTheWeb_S [Bernoulli(0.5)]
+      -> G036IdentityTheft_APP52
+  }
+}

@@ -1,0 +1,27 @@
+category Application {
+  asset APP12WebBrowsers_R2 {
+    | G023UnauthorizedAccessToITSystems_APP12 [Exponential(0.1)]
+      -> Compromised
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP12 [Exponential(0.1)]
+      -> Compromised
+    | G039Malware_APP12 [Exponential(0.1)]
+      -> Compromised
+
+    | Compromised
+      -> webapp.G023UnauthorizedAccessToITSystems_APP31,
+         vpn.G023UnauthorizedAccessToITSystems_NET33,
+         client.G023UnauthorizedAccessToITSystems_SYS21
+
+    # APP12_A1UseOfBasicSecurityMechanisms_B [Bernoulli(0.5)]
+      -> G039Malware_APP12,
+         G023UnauthorizedAccessToITSystems_APP12
+
+    # APP12_A3UseOfTrustedCertificates_B [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP12,
+         G039Malware_APP12,
+         G023UnauthorizedAccessToITSystems_APP12
+
+    # APP12_A11CheckingForMaliciousContent_H [Bernoulli(0.5)]
+      -> G039Malware_APP12
+  }
+}

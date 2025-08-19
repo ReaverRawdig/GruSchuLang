@@ -1,0 +1,53 @@
+category System {
+  asset SYS222Windows8_1Clients_R2 extends SYS21GeneralClient_R2 {
+    // Attack steps with TTC
+    | G023UnauthorizedAccessToITSystems_SYS222 [Exponential(0.1)]
+      -> Compromised
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS222 [Exponential(0.1)]
+      -> Compromised
+    | G036IdentityTheft_SYS222 [Exponential(0.1)]
+      -> Compromised
+    | G039Malware_SYS222 [Exponential(0.1)]
+      -> Compromised
+  
+    | Compromised
+      -> emailserver.G039Malware_APP53,                          // abuse Outlook/Exchange integration
+         win10clientTarget.G023UnauthorizedAccessToITSystems_SYS223, // lateral movement to Windows 10 clients
+         win8clientTarget.G023UnauthorizedAccessToITSystems_SYS222 // lateral movement to Windows 8.1 clients
+
+    # SYS222_A1SelectingASuitableWindows8_1Version_B [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS222
+
+    # SYS222_A2DefiningALoginProcedureForWindows8_1_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS222,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS222
+
+    # SYS222_A3UseOfVirusProtectionProgramsWithWindows8_1_B [Bernoulli(0.5)]
+      -> G039Malware_SYS222
+
+    # SYS222_A5LocalSecurityPolicyForWindows8_S [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS222,
+         G039Malware_SYS222
+
+    # SYS222_A8NoUseOfTheHomegroupFeature_S [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS222
+
+    # SYS222_A9DataProtectionAndDataEconomyInWindows8_1Clients_S [Bernoulli(0.5)]
+      -> G036IdentityTheft_SYS222,
+         G039Malware_SYS222
+
+    # SYS222_A13ConnectionOfWindows8_1ToTheMicrosoftStore_S [Bernoulli(0.5)]
+      -> G036IdentityTheft_SYS222,
+         G039Malware_SYS222
+
+    # SYS222_A14ApplicationControlUsingSoftwareRestrictionPoliciesAndApplocker_H [Bernoulli(0.5)]
+      -> G036IdentityTheft_SYS222,
+         G039Malware_SYS222
+
+    # SYS222_A16UseOfWindowsPowershell_H [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS222
+
+    # SYS222_A20SecurityDuringRemoteAccessUsingRDP_H [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS222
+  }
+}

@@ -1,0 +1,60 @@
+category System {
+  asset SYS23LinuxAndUnixClients_R2 extends SYS21GeneralClient_R2 {
+    // Attack steps with TTC
+    | G021ManipulationOfHardwareOrSoftware_SYS23 [Exponential(0.1)]
+      -> Compromised
+    | G023UnauthorizedAccessToITSystems_SYS23 [Exponential(0.1)]
+      -> Compromised
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS23 [Exponential(0.1)]
+      -> Compromised
+    | G039Malware_SYS23 [Exponential(0.1)]
+      -> Compromised
+    | Compromised //All propagating attack steps inherited from SYS21
+      
+    // Defenses with probabilities
+    # SYS23_A1AuthenticationOfAdministrationAndUsers_B [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS23
+    # SYS23_A2SelectionOfAnAppropriateDistribution_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS23
+    # SYS23_A4KernelUpdatesOnUnixLikeSystems_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS23,
+         G039Malware_SYS23
+    # SYS23_A5SecureInstallationsOfSoftwarePackages_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS23,
+         G039Malware_SYS23
+    # SYS23_A6NoIntegrationOfRemovableDrives_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS23,
+         G023UnauthorizedAccessToITSystems_SYS23
+    # SYS23_A7RestrictiveGrantingOfAccessRightsForFilesAndDirectories_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS23,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS23
+    # SYS23_A8UseOfTechniquesToRestrictTheRightsOfApplications_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS23,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS23
+    # SYS23_A9SecureUseOfPasswordsInTheCommandLine_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS23,
+         G023UnauthorizedAccessToITSystems_SYS23,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS23
+    # SYS23_A12SecureUseOfAppliances_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS23,
+         G023UnauthorizedAccessToITSystems_SYS23,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS23,
+         G039Malware_SYS23
+    # SYS23_A14ProtectionAgainstTheUseOfUnauthorisedPeripheralDevices_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS23,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS23
+    # SYS23_A15AdditionalProtectionPriorToExecutingUndesiredFiles_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS23,
+         G023UnauthorizedAccessToITSystems_SYS23
+    # SYS23_A17AdditionalPreventionOfFurtherIntrusionWhenVulnerabilitiesAreExploited_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS23,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS23
+    # SYS23_A18AdditionalKernelProtection_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS23,
+         G023UnauthorizedAccessToITSystems_SYS23,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS23,
+         G039Malware_SYS23
+    # SYS23_A19HardDiskOrFileEncryption_H [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS23
+  }
+}

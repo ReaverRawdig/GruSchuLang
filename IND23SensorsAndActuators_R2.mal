@@ -1,0 +1,25 @@
+category Industrial {
+  asset IND23SensorsAndActuators_R2 extends IND21GeneralICSComponents_R2 {
+    | G021ManipulationHardwareSoftware_IND23 [Exponential(0.1)]
+      -> Compromised
+    | G023UnauthorizedAccessToITSystems_IND23 [Exponential(0.1)]
+      -> Compromised
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND23 [Exponential(0.1)]
+      -> Compromised
+
+    | Compromised
+      -> plc.G023UnauthorizedAccessToITSystems_IND22
+
+    # IND23_A1InstallationOfSensors_B [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND23
+
+    # IND23_A2CalibrationOfSensors_S [Bernoulli(0.5)]
+      -> G021ManipulationHardwareSoftware_IND23,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND23
+
+    # IND23_A3WirelessCommunication_H [Bernoulli(0.5)]
+      -> G021ManipulationHardwareSoftware_IND23,
+         G023UnauthorizedAccessToITSystems_IND23,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND23
+  }
+}

@@ -1,0 +1,126 @@
+category Network {
+  asset NET32Firewalls_R2 {
+    // Attack steps with TTCs
+    | G021ManipulationOfHardwareOrSoftware_NET32 [Exponential(0.1)]
+      -> Compromised
+    | G023UnauthorizedAccessToITSystems_NET32 [Exponential(0.1)]
+      -> Compromised
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_NET32 [Exponential(0.1)]
+      -> Compromised
+    | G036IdentityTheft_NET32 [Exponential(0.1)]
+      -> Compromised
+    | G039Malware_NET32 [Exponential(0.1)]
+      -> Compromised
+    | G040DenialOfService_NET32 [Exponential(0.1)]
+      -> Compromised
+    | G041Sabotage_NET32 [Exponential(0.1)]
+      -> Compromised
+    | G043AttackWithSpeciallyCraftedMessages_NET32 [Exponential(0.1)]
+      -> Compromised
+
+    // Compromised cross-links based on associations
+    | Compromised
+      -> webserver.G023UnauthorizedAccessToITSystems_APP32,
+         router.G023UnauthorizedAccessToITSystems_NET31,
+         client.G023UnauthorizedAccessToITSystems_SYS21,
+         vpn.G023UnauthorizedAccessToITSystems_NET33,
+         icscomponent.G023UnauthorizedAccessToITSystems_IND21
+
+    // Defenses with probabilities
+    # NET32_A2DefinitionOfFirewallRules_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET32,
+         G039Malware_NET32,
+         G040DenialOfService_NET32,
+         G041Sabotage_NET32,
+         G043AttackWithSpeciallyCraftedMessages_NET32
+
+    # NET32_A3ConfiguringAppropriateFilterRulesOnThePacketFilter_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET32,
+         G039Malware_NET32,
+         G040DenialOfService_NET32,
+         G041Sabotage_NET32,
+         G043AttackWithSpeciallyCraftedMessages_NET32
+
+    # NET32_A4SecureFirewallConfiguration_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_NET32,
+         G023UnauthorizedAccessToITSystems_NET32,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_NET32,
+         G041Sabotage_NET32
+
+    # NET32_A6ProtectionOfAdministrationInterfaces_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_NET32,
+         G023UnauthorizedAccessToITSystems_NET32,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_NET32,
+         G041Sabotage_NET32
+
+    # NET32_A8PreventionOfDynamicRouting_B [Bernoulli(0.5)]
+      -> G041Sabotage_NET32,
+         G043AttackWithSpeciallyCraftedMessages_NET32
+
+    # NET32_A9Logging_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_NET32,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_NET32,
+         G041Sabotage_NET32,
+         G043AttackWithSpeciallyCraftedMessages_NET32
+
+    # NET32_A10ProtectionAgainstFragmentationAttacksOnThePacketFilter_B [Bernoulli(0.5)]
+      -> G041Sabotage_NET32,
+         G043AttackWithSpeciallyCraftedMessages_NET32
+
+    # NET32_A16CreationOfAPAPStructure_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET32,
+         G039Malware_NET32,
+         G040DenialOfService_NET32
+
+    # NET32_A17DisablingIPv4orIPv6_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET32
+
+    # NET32_A18AdministrationUsingASeparateManagementNetwork_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET32,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_NET32
+
+    # NET32_A19ProtectionAgainstTCPSYNFloodingUDPPAcketStormsAndSequenceNumberGuessingOnThePacketFilter_S [Bernoulli(0.5)]
+      -> G040DenialOfService_NET32,
+         G041Sabotage_NET32
+
+    # NET32_A20ProtectionOfFundamentalInternetProtocols_S [Bernoulli(0.5)]
+      -> G043AttackWithSpeciallyCraftedMessages_NET32
+
+    # NET32_A21TemporaryDecryptionOfDataTraffic_S [Bernoulli(0.5)]
+      -> G041Sabotage_NET32,
+         G043AttackWithSpeciallyCraftedMessages_NET32
+
+    # NET32_A22SecureTimeSynchronisation_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_NET32,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_NET32,
+         G041Sabotage_NET32,
+         G043AttackWithSpeciallyCraftedMessages_NET32
+
+    # NET32_A23SystemMonitoringAndEvaluation_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET32,
+         G041Sabotage_NET32,
+         G043AttackWithSpeciallyCraftedMessages_NET32
+
+    # NET32_A24AuditsAndPenetrationTests_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_NET32,
+         G023UnauthorizedAccessToITSystems_NET32,
+         G041Sabotage_NET32
+
+    # NET32_A25AdvancedIntegrityProtectionForConfigurationFiles_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_NET32,
+         G023UnauthorizedAccessToITSystems_NET32
+
+    # NET32_A27UseOfDifferentFireWallOperatingSystemsAndProductsInMultiLayerFirewallArchitecture_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_NET32,
+         G023UnauthorizedAccessToITSystems_NET32
+
+    # NET32_A28CentralFilteringOfActiveContent_H [Bernoulli(0.5)]
+      -> G041Sabotage_NET32
+
+    # NET32_A30BandwidthManagementForCriticalApplicationsAndServices_H [Bernoulli(0.5)]
+      -> G040DenialOfService_NET32
+
+    # NET32_A32FirewallContingencyPlanning_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET32
+  }
+}

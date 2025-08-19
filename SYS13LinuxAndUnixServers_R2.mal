@@ -1,0 +1,43 @@
+category System {
+  asset SYS13LinuxAndUnixServers_R2 extends SYS11GeneralServer_R2 {
+    // Attack steps with TTC
+    | G021ManipulationOfHardwareOrSoftware_SYS13 [Exponential(0.1)]
+      -> Compromised
+    | G023UnauthorizedAccessToITSystems_SYS13 [Exponential(0.1)]
+      -> Compromised
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS13 [Exponential(0.1)]
+      -> Compromised
+    | G039Malware_SYS13 [Exponential(0.1)]
+      -> Compromised
+    | G043AttackWithSpeciallyCraftedMessages_SYS13 [Exponential(0.1)]
+      -> Compromised
+
+    | Compromised //Only inherited attack propagations
+
+    # SYS13_A2CarefulAllocationOfIDs_B [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS13
+
+    # SYS13_A3NoAutomaticIntegrationOfRemovabledrives_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS13,
+         G023UnauthorizedAccessToITSystems_SYS13,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS13
+
+    # SYS13_A4ProtectionFromExploitationOfVulnerabilitiesInApplications_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS13,
+         G039Malware_SYS13
+
+    # SYS13_A6ManagingUsersAndGroups_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS13,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS13
+
+    # SYS13_A8EncryptedAccessViaSecureShell_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS13,
+         G043AttackWithSpeciallyCraftedMessages_SYS13
+
+    # SYS13_A10PreventingFurtherIntrusionWhenVulnerabilitiesAreExploited_S [Bernoulli(0.5)]
+      -> G039Malware_SYS13
+
+    # SYS13_A14PreventingUnauthorisedCollectionOfSystemAndUserInformation_H [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS13
+  }
+}

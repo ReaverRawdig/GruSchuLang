@@ -1,0 +1,42 @@
+category Network {
+  asset NET33VPN_R2 {
+    // Attack steps with TTC
+    | G023UnauthorizedAccessToITSystems_NET33 [Exponential(0.1)]
+      -> Compromised
+    | G040DenialOfService_NET33 [Exponential(0.1)]
+      -> Compromised
+    | G043AttackWithSpeciallyCraftedMessages_NET33 [Exponential(0.1)]
+      -> Compromised
+
+    // Compromised propagates to associated assets
+    | Compromised
+      -> webserver.G023UnauthorizedAccessToITSystems_APP32,
+         remoteservice.G023UnauthorizedAccessToITSystems_IND32,
+         client.G023UnauthorizedAccessToITSystems_SYS21,
+         browser.G023UnauthorizedAccessToITSystems_APP12,
+         firewall.G023UnauthorizedAccessToITSystems_NET32
+
+    // Defenses with probabilities
+    # NET33_A4SecureConfigurationOfAVPN_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET33
+
+    # NET33_A6AnalysisOfVPNRequirements_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET33
+
+    # NET33_A7PlanningTheTechnicalVPNImplementation_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET33,
+         G043AttackWithSpeciallyCraftedMessages_NET33
+
+    # NET33_A9SelectionOfSuitableVPNProducts_S [Bernoulli(0.5)]
+      -> G040DenialOfService_NET33
+
+    # NET33_A10SecureOperationOfAVPN_S [Bernoulli(0.5)]
+      -> G043AttackWithSpeciallyCraftedMessages_NET33
+
+    # NET33_A11SecureIntegrationOfAnExternalNetwork_S [Bernoulli(0.5)]
+      -> G040DenialOfService_NET33
+
+    # NET33_A13IntegrationOfVPNComponentsIntoAFirewall_S [Bernoulli(0.5)]
+      -> G043AttackWithSpeciallyCraftedMessages_NET33
+  }
+}

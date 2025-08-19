@@ -1,0 +1,97 @@
+category System {
+  asset SYS122WindowsServer2012_R2 extends SYS11GeneralServer_R2 {
+    // Attack steps with TTC
+    | G021ManipulationOfHardwareOrSoftware_SYS122 [Exponential(0.1)]
+      -> Compromised
+    | G023UnauthorizedAccessToITSystems_SYS122 [Exponential(0.1)]
+      -> Compromised
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS122 [Exponential(0.1)]
+      -> Compromised
+    | G036IdentityTheft_SYS122 [Exponential(0.1)]
+      -> Compromised
+    | G039Malware_SYS122 [Exponential(0.1)]
+      -> Compromised
+    | G040DenialOfService_SYS122 [Exponential(0.1)]
+      -> Compromised
+    | G041Sabotage_SYS122 [Exponential(0.1)]
+      -> Compromised
+    | G042SocialEngineering_SYS122 [Exponential(0.1)]
+      -> Compromised
+    | G043AttackWithSpeciallyCraftedMessages_SYS122 [Exponential(0.1)]
+      -> Compromised
+
+    | Compromised // Propagation inherited from SYS11
+
+    // Defenses with probabilities
+    # SYS122_A2SecureInstallationOfWindowsServer2012_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS122,
+         G023UnauthorizedAccessToITSystems_SYS122,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS122,
+         G036IdentityTheft_SYS122,
+         G039Malware_SYS122,
+         G040DenialOfService_SYS122,
+         G042SocialEngineering_SYS122,
+         G043AttackWithSpeciallyCraftedMessages_SYS122
+
+    # SYS122_A3SecureAdministrationOfWindowsServer2012_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS122,
+         G023UnauthorizedAccessToITSystems_SYS122,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS122,
+         G036IdentityTheft_SYS122,
+         G039Malware_SYS122,
+         G040DenialOfService_SYS122,
+         G041Sabotage_SYS122,
+         G042SocialEngineering_SYS122,
+         G043AttackWithSpeciallyCraftedMessages_SYS122
+
+    # SYS122_A4SecureConfigurationOfWindowsServer2012_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS122,
+         G023UnauthorizedAccessToITSystems_SYS122,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS122,
+         G036IdentityTheft_SYS122,
+         G039Malware_SYS122,
+         G040DenialOfService_SYS122,
+         G042SocialEngineering_SYS122,
+         G043AttackWithSpeciallyCraftedMessages_SYS122
+
+    # SYS122_A5ProtectionAgainstMalwareOnWindowsServer2012_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS122,
+         G023UnauthorizedAccessToITSystems_SYS122,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS122,
+         G036IdentityTheft_SYS122,
+         G039Malware_SYS122,
+         G040DenialOfService_SYS122,
+         G042SocialEngineering_SYS122,
+         G043AttackWithSpeciallyCraftedMessages_SYS122
+
+    # SYS122_A6SecureAdministrationAndAuthorisationInWindowsServer2012_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS122,
+         G023UnauthorizedAccessToITSystems_SYS122,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS122,
+         G036IdentityTheft_SYS122,
+         G039Malware_SYS122,
+         G040DenialOfService_SYS122,
+         G041Sabotage_SYS122,
+         G042SocialEngineering_SYS122,
+         G043AttackWithSpeciallyCraftedMessages_SYS122
+
+    # SYS122_A8ProtectionOfSystemIntegrity_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS122,
+         G023UnauthorizedAccessToITSystems_SYS122,
+         G039Malware_SYS122
+
+    # SYS122_A11AttackDetectionInWindowsServer2012_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS122,
+         G023UnauthorizedAccessToITSystems_SYS122,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS122,
+         G039Malware_SYS122,
+         G040DenialOfService_SYS122,
+         G041Sabotage_SYS122,
+         G042SocialEngineering_SYS122,
+         G043AttackWithSpeciallyCraftedMessages_SYS122
+
+    # SYS122_A14ShuttingDownEncryptedServersAndVirtualMachines_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS122,
+         G036IdentityTheft_SYS122
+  }
+}

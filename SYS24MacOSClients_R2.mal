@@ -1,0 +1,49 @@
+category System {
+  asset SYS24MacOSClients_R2 extends SYS21GeneralClient_R2 {
+    // Attack steps with TTC
+    | G021ManipulationOfHardwareOrSoftware_SYS24 [Exponential(0.1)]
+      -> Compromised
+    | G023UnauthorizedAccessToITSystems_SYS24 [Exponential(0.1)]
+      -> Compromised
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS24 [Exponential(0.1)]
+      -> Compromised
+    | G039Malware_SYS24 [Exponential(0.1)]
+      -> Compromised
+
+    | Compromised // Inherited from SYS21
+
+    // Defenses with probabilities
+    # SYS24_A1PlanningTheSecureUseOfMacOS_B [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS24
+
+    # SYS24_A2UsingTheSecurityFunctionsIntegratedIntoMacOS_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS24,
+         G023UnauthorizedAccessToITSystems_SYS24,
+         G039Malware_SYS24
+
+    # SYS24_A3UseOfSuitableUserAccounts_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS24,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS24
+
+    # SYS24_A4UseOfHardDriveEncryption_S [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS24
+
+    # SYS24_A5DisablingSecurityCriticalFunctionsInMacOS_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS24,
+         G023UnauthorizedAccessToITSystems_SYS24
+
+    # SYS24_A9UsingAdditionalProtectionProgramsInMacOS_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS24,
+         G023UnauthorizedAccessToITSystems_SYS24,
+         G039Malware_SYS24
+
+    # SYS24_A10ActivatingThePersonalFirewallInMacOS_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS24,
+         G039Malware_SYS24
+
+    # SYS24_A12FirmwarePasswordAndBootProtectionOnMacs_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS24,
+         G023UnauthorizedAccessToITSystems_SYS24,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS24
+  }
+}

@@ -1,0 +1,67 @@
+category System {
+  abstract asset SYS11GeneralServer_R2 {
+    // === Attack Steps with TTCs ===
+    | G021ManipulationOfHardwareOrSoftware_SYS11 [Exponential(0.1)]
+      -> Compromised
+    | G023UnauthorizedAccessToITSystems_SYS11 [Exponential(0.1)]
+      -> Compromised
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS11 [Exponential(0.1)]
+      -> Compromised
+    | G039Malware_SYS11 [Exponential(0.1)]
+      -> Compromised
+    | G040DenialOfService_SYS11 [Exponential(0.1)]
+      -> Compromised
+    | G043AttackWithSpeciallyCraftedMessages_SYS11 [Exponential(0.1)]
+      -> Compromised
+
+    | Compromised
+      -> client.G039Malware_SYS21,        
+         client.G023UnauthorizedAccessToITSystems_SYS21,                         
+         remoteservice.G023UnauthorizedAccessToITSystems_IND32,
+         vpn.G023UnauthorizedAccessToITSystems_NET33,         
+         targetServer.G023UnauthorizedAccessToITSystems_SYS11,
+         icsComponent.G023UnauthorizedAccessToITSystems_IND21,
+         router.G023UnauthorizedAccessToITSystems_NET31,
+         webserver.G023UnauthorizedAccessToITSystems_APP32 
+         
+    # SYS11_A1AppropriateInstallation_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS11
+
+    # SYS11_A2UserAuthenticationOnServers_B [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS11
+
+    # SYS11_A5ProtectionOfInterfaces_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS11,
+         G023UnauthorizedAccessToITSystems_SYS11
+
+    # SYS11_A6DisablingUnnecessaryServices_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS11
+
+    # SYS11_A9UsingAntiVirusProgramsOnServers_B [Bernoulli(0.5)]
+      -> G039Malware_SYS11
+
+    # SYS11_A19ConfiguringLocalPacketFilters_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS11,
+         G043AttackWithSpeciallyCraftedMessages_SYS11
+
+    # SYS11_A27HostBasedAttackDetection_H [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS11,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS11,
+         G040DenialOfService_SYS11
+
+    # SYS11_A31UsingExecutionControl_H [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS11,
+         G039Malware_SYS11
+
+    # SYS11_A36ProtectingTheBootProcess_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS11
+
+    # SYS11_A37EncapsulationOfSecurityCriticalApplicationsAndOSComponents_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS11,
+         G039Malware_SYS11
+
+    # SYS11_A38HardeningOfTheHostSystemByMeansOfAReadOnlyFileSystem_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS11,
+         G039Malware_SYS11
+  }
+}

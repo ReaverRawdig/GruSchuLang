@@ -1,0 +1,62 @@
+associations {
+    // === Application-to-Application Associations ===
+    APP11OfficeProducts_R2 [officeapp] * <-- integratesWith --> * [webapp] APP31WebApplicationsAndWebServices_R2
+    APP31WebApplicationsAndWebServices_R2 [webapp] * <-- accessedVia --> * [browser] APP12WebBrowsers_R2
+    APP31WebApplicationsAndWebServices_R2 [webapp] * <-- hostedOn --> 1 [webserver] APP32WebServers_R2
+    APP32WebServers_R2 [webserver] * <-- storesFilesOn --> * [fileserver] APP33FileServers_R2
+    APP32WebServers_R2 [webserver] * <-- queries --> * [database] APP43RelationalDatabaseSystems_R2
+    APP42SAPERPSystems_R2 [erp] * <-- exchangesDataWith --> * [database] APP43RelationalDatabaseSystems_R2
+    APP53GeneralEmailClientsAndServers_R2 [emailserver] * <-- synchronizesWith --> * [exchange] APP52MicrosoftExchangeOutlook_R2
+    APP11OfficeProducts_R2 [officeapp] * <-- storesDataOn --> * [fileserver] APP33FileServers_R2
+    APP11OfficeProducts_R2 [officeapp] * <-- usedBy --> * [client] SYS21GeneralClient_R2
+    APP11OfficeProducts_R2 [officeapp] * <-- integratesWith --> * [emailserver] APP53GeneralEmailClientsAndServers_R2
+    APP53GeneralEmailClientsAndServers_R2 [emailserver] * <-- providesWebAccess --> * [webapp] APP31WebApplicationsAndWebServices_R2
+    APP12WebBrowsers_R2 [browser] * <-- accessesMailViaWeb --> * [emailserver] APP53GeneralEmailClientsAndServers_R2
+    APP33FileServers_R2 [fileserver] * <-- storesDataOn --> * [database] APP43RelationalDatabaseSystems_R2
+    APP12WebBrowsers_R2 [browser] * <-- queries --> * [webserver] APP32WebServers_R2
+    
+    // === System-to-Application Associations ===
+    SYS21GeneralClient_R2 [client] * <-- uses --> * [browser] APP12WebBrowsers_R2
+    SYS21GeneralClient_R2 [client] * <-- accessesDataFrom --> * [fileserver] APP33FileServers_R2
+    SYS21GeneralClient_R2 [client] * <-- queries --> * [webserver] APP32WebServers_R2
+    SYS21GeneralClient_R2 [client] * <-- authenticatesVia --> * [server] SYS11GeneralServer_R2
+    SYS21GeneralClient_R2 [client] * <-- connectsThrough --> * [vpn] NET33VPN_R2
+    SYS21GeneralClient_R2 [client] * <-- connectsToMail --> * [emailserver] APP53GeneralEmailClientsAndServers_R2
+    
+    // === Windows Specific Associations
+    SYS222Windows8_1Clients_R2 [win8clientSource] * <-- connectsTo --> * [win10clientTarget] SYS223Windows10Clients_R2
+    SYS222Windows8_1Clients_R2 [win8clientSource] * <-- connectsTo --> * [win8clientTarget] SYS222Windows8_1Clients_R2
+    SYS223Windows10Clients_R2 [win10clientSource] * <-- connectsTo --> * [win10clientTarget] SYS223Windows10Clients_R2
+    SYS223Windows10Clients_R2 [win10clientSource] * <-- connectsTo --> * [win8clientTarget] SYS222Windows8_1Clients_R2
+
+    // === Server-to-Server and Infrastructure Associations ===
+    SYS11GeneralServer_R2 [server] * <-- integratesWith --> * [remoteservice] IND32RemoteMaintenance_R2
+    SYS11GeneralServer_R2 [sourceServer] * <-- peersWith --> * [targetServer] SYS11GeneralServer_R2
+    SYS11GeneralServer_R2 [server] * <-- connectsThrough --> * [vpn] NET33VPN_R2
+    SYS11GeneralServer_R2 [server] * <-- connectsTo --> * [webserver] APP32WebServers_R2
+    SYS11GeneralServer_R2 [server] * <-- connectsTo --> * [icsComponent] IND21GeneralICSComponents_R2
+
+    // === Network Associations ===
+    NET31RoutersAndSwitches_R2 [router] * <-- connects --> * [client] SYS21GeneralClient_R2
+    NET31RoutersAndSwitches_R2 [router] * <-- routesTrafficTo --> * [firewall] NET32Firewalls_R2
+    NET32Firewalls_R2 [firewall] * <-- protects --> * [webserver] APP32WebServers_R2
+    NET33VPN_R2 [vpn] * <-- providesAccessTo --> * [webserver] APP32WebServers_R2
+    NET33VPN_R2 [vpn] * <-- securesConnectionFor --> * [remoteservice] IND32RemoteMaintenance_R2
+    APP12WebBrowsers_R2 [browser] * <-- authenticatesUsersVia --> * [vpn] NET33VPN_R2
+    NET31RoutersAndSwitches_R2 [router] * <-- connects --> * [server] SYS11GeneralServer_R2
+    NET31RoutersAndSwitches_R2 [router] * <-- forwardsTrafficTo --> * [vpn] NET33VPN_R2
+    NET31RoutersAndSwitches_R2 [router] * <-- bridges --> * [icscomponent] IND21GeneralICSComponents_R2
+    NET32Firewalls_R2 [firewall] * <-- filtersTrafficFor --> * [vpn] NET33VPN_R2
+    NET32Firewalls_R2 [firewall] * <-- managesAccessFor --> * [client] SYS21GeneralClient_R2
+    NET32Firewalls_R2 [firewall] * <-- protects --> * [icscomponent] IND21GeneralICSComponents_R2
+
+    // === Industrial Associations ===
+    IND32RemoteMaintenance_R2 [remoteservice] * <-- services --> * [icsComponent] IND21GeneralICSComponents_R2
+    IND21GeneralICSComponents_R2 [icscomponent] * <-- connectedTo --> * [plc] IND22ProgrammableLogicController_R2
+    IND21GeneralICSComponents_R2 [icscomponent] * <-- connectedTo --> * [machine] IND24Machine_R2
+    IND27SafetyInstrumentedSystems_R2 [safetysystem] * <-- monitors --> * [icscomponent] IND21GeneralICSComponents_R2
+
+    // === Cross-layer Associations ===
+    APP32WebServers_R2 [webserver] * <-- communicatesWith --> * [icscomponent] IND21GeneralICSComponents_R2
+    APP43RelationalDatabaseSystems_R2 [database] * <-- storesDataFor --> * [remoteservice] IND32RemoteMaintenance_R2
+}

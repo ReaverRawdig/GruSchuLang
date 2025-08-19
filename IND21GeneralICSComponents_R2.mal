@@ -1,0 +1,105 @@
+category Industrial {
+  asset IND21GeneralICSComponents_R2 {
+    | G021ManipulationHardwareSoftware_IND21 [Exponential(0.1)]
+      -> Compromised
+    | G023UnauthorizedAccessToITSystems_IND21 [Exponential(0.1)]
+      -> Compromised
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND21 [Exponential(0.1)]
+      -> Compromised
+    | G039Malware_IND21 [Exponential(0.1)]
+      -> Compromised
+    | G040DenialOfService_IND21 [Exponential(0.1)]
+      -> Compromised
+    | G041Sabotage_IND21 [Exponential(0.1)]
+      -> Compromised
+    | G043AttackWithSpeciallyCraftedMessages_IND21 [Exponential(0.1)]
+      -> Compromised
+
+    | Compromised
+      -> plc.G023UnauthorizedAccessToITSystems_IND22,
+         safetysystem.G039Malware_IND27,                  
+         safetysystem.G023UnauthorizedAccessToITSystems_IND27, 
+         safetysystem.G041Sabotage_IND27,                
+         remoteservice.G023UnauthorizedAccessToITSystems_IND32,
+         webserver.G023UnauthorizedAccessToITSystems_APP32,
+         machine.G021ManipulationHardwareSoftware_IND24,
+         machine.G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND24
+
+    # IND21_A1RestrictionOfAccessToConfigurationAndMaintenanceInterfaces_B [Bernoulli(0.5)]
+      -> G021ManipulationHardwareSoftware_IND21,
+         G023UnauthorizedAccessToITSystems_IND21,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND21,
+         G041Sabotage_IND21,
+         G043AttackWithSpeciallyCraftedMessages_IND21
+
+    # IND21_A2UsingSecureTransmissionProtocolsForConfiugrationAndMaintenance_B [Bernoulli(0.5)]
+      -> G021ManipulationHardwareSoftware_IND21,
+         G023UnauthorizedAccessToITSystems_IND21,
+         G039Malware_IND21,
+         G041Sabotage_IND21
+
+    # IND21_A4DisablingOrUninstallingUnusedServicesFunctionsAndInterfaces_B [Bernoulli(0.5)]
+      -> G021ManipulationHardwareSoftware_IND21,
+         G023UnauthorizedAccessToITSystems_IND21,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND21,
+         G041Sabotage_IND21
+
+    # IND21_A6NetworkSegmentation_B [Bernoulli(0.5)]
+      -> G021ManipulationHardwareSoftware_IND21,
+         G023UnauthorizedAccessToITSystems_IND21,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND21,
+         G039Malware_IND21,
+         G040DenialOfService_IND21,
+         G041Sabotage_IND21
+
+    # IND21_A7CreatingBackups_S [Bernoulli(0.5)]
+      -> G039Malware_IND21,
+         G040DenialOfService_IND21,
+         G041Sabotage_IND21
+
+    # IND21_A8ProtectionAgainstMalware_S [Bernoulli(0.5)]
+      -> G021ManipulationHardwareSoftware_IND21,
+         G023UnauthorizedAccessToITSystems_IND21,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND21,
+         G039Malware_IND21
+
+    # IND21_A11MaintenanceOfICSComponents_S [Bernoulli(0.5)]
+      -> G021ManipulationHardwareSoftware_IND21,
+         G023UnauthorizedAccessToITSystems_IND21,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND21,
+         G039Malware_IND21,
+         G041Sabotage_IND21
+
+    # IND21_A13AppropriateCommissioningOfICSComponents_S [Bernoulli(0.5)]
+      -> G021ManipulationHardwareSoftware_IND21,
+         G023UnauthorizedAccessToITSystems_IND21,
+         G039Malware_IND21,
+         G041Sabotage_IND21
+
+    # IND21_A16ProtectingExternalInterfaces_S [Bernoulli(0.5)]
+      -> G021ManipulationHardwareSoftware_IND21,
+         G023UnauthorizedAccessToITSystems_IND21,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND21,
+         G039Malware_IND21,
+         G041Sabotage_IND21
+
+    # IND21_A17UseOfSecureProtocolsForTheTransmissionOfMeasurementAndControlData_S [Bernoulli(0.5)]
+      -> G021ManipulationHardwareSoftware_IND21,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND21,
+         G039Malware_IND21,
+         G041Sabotage_IND21
+
+    # IND21_A19SecurityTests_H [Bernoulli(0.5)]
+      -> G021ManipulationHardwareSoftware_IND21,
+         G023UnauthorizedAccessToITSystems_IND21,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND21,
+         G039Malware_IND21,
+         G040DenialOfService_IND21,
+         G041Sabotage_IND21
+
+    # IND21_A20TrustwothyCode_H [Bernoulli(0.5)]
+      -> G021ManipulationHardwareSoftware_IND21,
+         G023UnauthorizedAccessToITSystems_IND21,
+         G039Malware_IND21
+  }
+}

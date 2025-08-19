@@ -1,0 +1,112 @@
+category Network {
+  asset NET31RoutersAndSwitches_R2 {
+    // Attack steps with TTCs
+    | G021ManipulationOfHardwareOrSoftware_NET31 [Exponential(0.1)]
+      -> Compromised
+    | G023UnauthorizedAccessToITSystems_NET31 [Exponential(0.1)]
+      -> Compromised
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_NET31 [Exponential(0.1)]
+      -> Compromised
+    | G036IdentityTheft_NET31 [Exponential(0.1)]
+      -> Compromised
+    | G040DenialOfService_NET31 [Exponential(0.1)]
+      -> Compromised
+    | G043AttackWithSpeciallyCraftedMessages_NET31 [Exponential(0.1)]
+      -> Compromised
+
+    // Propagation from Compromised based on updated associations
+    | Compromised
+      -> client.G023UnauthorizedAccessToITSystems_SYS21,
+         server.G023UnauthorizedAccessToITSystems_SYS11,
+         vpn.G023UnauthorizedAccessToITSystems_NET33,
+         firewall.G023UnauthorizedAccessToITSystems_NET32,
+         icscomponent.G023UnauthorizedAccessToITSystems_IND21
+
+    // Defenses with probabilities
+    # NET31_A1SecureBasicConfigurationOfARouterOrSwitch_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_NET31
+
+    # NET31_A4ProtectionOfAdministrationInterfaces_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET31,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_NET31,
+         G036IdentityTheft_NET31
+
+    # NET31_A5ProtectionAgainstFragmentationAttacks_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_NET31,
+         G023UnauthorizedAccessToITSystems_NET31,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_NET31,
+         G036IdentityTheft_NET31,
+         G040DenialOfService_NET31,
+         G043AttackWithSpeciallyCraftedMessages_NET31
+
+    # NET31_A10CreatingASecurityPolicy_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET31
+
+    # NET31_A11ProcurementOfARouterOrSwitch_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET31,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_NET31,
+         G036IdentityTheft_NET31
+
+    # NET31_A12DrawingUpAConfigurationChecklistForRoutersAndSwitches_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET31,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_NET31,
+         G036IdentityTheft_NET31
+
+    # NET31_A13AdministrationUsingASeparateManagementNetwork_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET31,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_NET31,
+         G036IdentityTheft_NET31
+
+    # NET31_A14ProtectionAgainstMisuseOfICMPMessages_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET31
+
+    # NET31_A15BogonAndSpoofingFiltering_S [Bernoulli(0.5)]
+      -> G040DenialOfService_NET31,
+         G043AttackWithSpeciallyCraftedMessages_NET31
+
+    # NET31_A16ProtectionAgainstIPV6RoutingHeaderType0Attacks_S [Bernoulli(0.5)]
+      -> G040DenialOfService_NET31,
+         G043AttackWithSpeciallyCraftedMessages_NET31
+
+    # NET31_A17ProtectionAgainstDoSAndDDoSAttacks_S [Bernoulli(0.5)]
+      -> G040DenialOfService_NET31,
+         G043AttackWithSpeciallyCraftedMessages_NET31
+
+    # NET31_A18ConfigurationOfAccessControlLists_S [Bernoulli(0.5)]
+      -> G040DenialOfService_NET31,
+         G043AttackWithSpeciallyCraftedMessages_NET31
+
+    # NET31_A19ProtectionOfSwitchPorts_S [Bernoulli(0.5)]
+      -> G040DenialOfService_NET31,
+         G043AttackWithSpeciallyCraftedMessages_NET31
+
+    # NET31_A21IdentityAndAuthorisationManagementInNetworkInfrastructure_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET31
+
+    # NET31_A22ContingencyPOlanningForRoutersAndSwitches_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET31
+
+    # NET31_A23AuditsAndPentrationTests_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET31,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_NET31,
+         G036IdentityTheft_NET31
+
+    # NET31_A24UseOfNetworkAccessControls_H [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET31,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_NET31,
+         G036IdentityTheft_NET31
+
+    # NET31_A25AdvancedIntegrityProtectionForConfigurationFiles_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_NET31,
+         G023UnauthorizedAccessToITSystems_NET31
+
+    # NET31_27BandwidthManagementForCriticalApplicationsAndServices_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_NET31,
+         G023UnauthorizedAccessToITSystems_NET31
+
+    # NET31_28UseOfCertifiedProducts_H [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_NET31,
+         G040DenialOfService_NET31,
+         G043AttackWithSpeciallyCraftedMessages_NET31
+  }
+}

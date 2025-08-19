@@ -1,0 +1,66 @@
+category Application {
+  asset APP43RelationalDatabaseSystems_R2 {
+    | G021ManipulationOfHardwareOrSoftware_APP43 [Exponential(0.1)]
+      -> Compromised
+    | G023UnauthorizedAccessToITSystems_APP43 [Exponential(0.1)]
+      -> Compromised
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP43 [Exponential(0.1)]
+      -> Compromised
+    | G039Malware_APP43 [Exponential(0.1)]
+      -> Compromised
+    | G040DenialOfService_APP43 [Exponential(0.1)]
+      -> Compromised
+    | G043AttackWithSpeciallyCraftedMessages_APP43 [Exponential(0.1)]
+      -> Compromised
+
+    | Compromised
+      -> webserver.G023UnauthorizedAccessToITSystems_APP32,
+         erp.G023UnauthorizedAccessToITSystems_APP42,
+         remoteservice.G023UnauthorizedAccessToITSystems_IND32
+
+    # APP43_A1CreationOfASecurityPolicyForDatabaseSystems_B [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP43
+    # APP43_A3BasicHardeningDatabaseManagementSystems_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_APP43,
+         G023UnauthorizedAccessToITSystems_APP43,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP43,
+         G039Malware_APP43
+    # APP43_A4ControlledCreationofNewDatabases_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_APP43,
+         G023UnauthorizedAccessToITSystems_APP43,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP43
+    # APP43_A9BackingUpADatabaseSystem_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_APP43
+    # APP43_A11SufficientHardwareCapacity_S [Bernoulli(0.5)]
+      -> G040DenialOfService_APP43
+    # APP43_A12UniformConfigurationStandardForDatabaseManagementSystems_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_APP43,
+         G023UnauthorizedAccessToITSystems_APP43,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP43,
+         G039Malware_APP43
+    # APP43_A17DataTransferOrMigration_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_APP43
+    # APP43_A19ProtectionAgainstMaliciousDatabaseScripts_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_APP43,
+         G023UnauthorizedAccessToITSystems_APP43,
+         G039Malware_APP43
+    # APP43_A20RegularAudits_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP43,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP43
+    # APP43_A21UseOfDatabaseSecurityTools_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_APP43,
+         G023UnauthorizedAccessToITSystems_APP43,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP43
+    # APP43_A22ContingencyPlanning_H [Bernoulli(0.5)]
+      -> G040DenialOfService_APP43
+    # APP43_A23Archiving_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_APP43
+    # APP43_A24DataEncryptionInDatabases_H [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP43
+    # APP43_A25SecurityVettingOfDatabaseSystems_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_APP43,
+         G023UnauthorizedAccessToITSystems_APP43,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP43,
+         G039Malware_APP43
+  }
+}

@@ -1,0 +1,113 @@
+category System {
+  abstract asset SYS21GeneralClient_R2 {
+    // Attack steps with TTC
+    | G021ManipulationOfHardwareOrSoftware_SYS21 [Exponential(0.1)]
+      -> Compromised
+    | G023UnauthorizedAccessToITSystems_SYS21 [Exponential(0.1)]
+      -> Compromised
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS21 [Exponential(0.1)]
+      -> Compromised
+    | G036IdentityTheft_SYS21 [Exponential(0.1)]
+      -> Compromised
+    | G039Malware_SYS21 [Exponential(0.1)]
+      -> Compromised
+    | G040DenialOfService_SYS21 [Exponential(0.1)]
+      -> Compromised
+    | G043AttackWithSpeciallyCraftedMessages_SYS21 [Exponential(0.1)]
+      -> Compromised
+
+    // Compromised propagation to associated assets
+    | Compromised
+      -> browser.G023UnauthorizedAccessToITSystems_APP12,
+         fileserver.G039Malware_APP33,
+         webserver.G023UnauthorizedAccessToITSystems_APP32,
+         emailserver.G039Malware_APP53,
+         server.G023UnauthorizedAccessToITSystems_SYS11,
+         vpn.G023UnauthorizedAccessToITSystems_NET33,
+         router.G023UnauthorizedAccessToITSystems_NET31
+
+    // Defenses with probabilities
+    # SYS21_A1SecureUserAuthorisation_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS21,
+         G036IdentityTheft_SYS21
+    # SYS21_A6UsingMalwareProtectionPrograms_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS21,
+         G039Malware_SYS21,
+         G040DenialOfService_SYS21
+    # SYS21_A8ProtectingTheBootProcess_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS21,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS21
+    # SYS21_A13AccessToRuntimeEnvironmentsWithUnmonitoredCodeExecution_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS21,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS21
+    # SYS21_A14UpdatesAndPatchesForFirmwareOSAndApplications_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS21
+    # SYS21_A15SecureInstallationAndConfigurationOfClients_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS21,
+         G023UnauthorizedAccessToITSystems_SYS21,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS21,
+         G040DenialOfService_SYS21
+    # SYS21_A16DisablingAndRemovingUnneccesaryComponentsAndIDs_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS21,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS21,
+         G040DenialOfService_SYS21
+    # SYS21_A20ProtectingTheAdministrationProcessForClients_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS21,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS21
+    # SYS21_A23PreferencesForClientServerServices_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS21,
+         G040DenialOfService_SYS21,
+         G043AttackWithSpeciallyCraftedMessages_SYS21
+    # SYS21_A24DealingWithExternalRemovableMedia_S [Bernoulli(0.5)]
+      -> G039Malware_SYS21
+    # SYS21_A26ProtectionAgainstVulnerabilitiesInApplications_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS21,
+         G023UnauthorizedAccessToITSystems_SYS21
+    # SYS21_A29SystemAndClientMonitoring_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS21
+    # SYS21_A30SettingUpAReferenceEnvironmentForClients_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS21
+    # SYS21_A31ConfiguringLocalPacketFilters_H [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS21,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS21,
+         G040DenialOfService_SYS21
+    # SYS21_A32UseOfAdditionalSafeguardsToProtectAgainstExploits_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS21,
+         G023UnauthorizedAccessToITSystems_SYS21,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS21,
+         G039Malware_SYS21,
+         G040DenialOfService_SYS21,
+         G043AttackWithSpeciallyCraftedMessages_SYS21
+    # SYS21_A33UsingExecutionControl_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS21,
+         G039Malware_SYS21
+    # SYS21_A34EncapsulationOfSecurityCriticalApplicationsAndOperatingSystemComponents_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS21,
+         G039Malware_SYS21
+    # SYS21_A35ActiveAdministrationOfRootCertificates_H [Bernoulli(0.5)]
+      -> G040DenialOfService_SYS21
+    # SYS21_A36SelfManagedUseOfSecureBootAndTPM_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS21,
+         G023UnauthorizedAccessToITSystems_SYS21,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS21
+    # SYS21_A37UseofMFA_H [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS21,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS21,
+         G036IdentityTheft_SYS21,
+         G039Malware_SYS21,
+         G043AttackWithSpeciallyCraftedMessages_SYS21
+    # SYS21_A40OperationalDocumentation_H [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_SYS21
+    # SYS21_A41UseOfQuotasForLocalMedia_H [Bernoulli(0.5)]
+      -> G043AttackWithSpeciallyCraftedMessages_SYS21
+    # SYS21_A43LocalSecurityPolicyForClients_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS21,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS21
+    # SYS21_A44ClientSecurityPolicyManagement_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS21
+    # SYS21_A44ClientSecurityPolicyManagement_S_SYS21 [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS21
+    # SYS21_A45ExtendedLogging_H [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS21
+  }
+}

@@ -1,0 +1,60 @@
+category Industrial {
+  asset IND32RemoteMaintenance_R2 {
+    | G023UnauthorizedAccessToITSystems_IND32 [Exponential(0.1)]
+      -> Compromised
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND32 [Exponential(0.1)]
+      -> Compromised
+    | G039Malware_IND32 [Exponential(0.1)]
+      -> Compromised
+    | G040DenialOfService_IND32 [Exponential(0.1)]
+      -> Compromised
+    | G041Sabotage_IND32 [Exponential(0.1)]
+      -> Compromised
+    | G043AttackWithSpeciallyCraftedMessages_IND32 [Exponential(0.1)]
+      -> Compromised
+
+    | Compromised
+      -> server.G023UnauthorizedAccessToITSystems_SYS11,           // integratesWith SYS11GeneralServer_R2
+         vpn.G023UnauthorizedAccessToITSystems_NET33,              // securesConnectionFor NET33VPN_R2
+         icsComponent.G023UnauthorizedAccessToITSystems_IND21,     // services IND21GeneralICSComponents_R2
+         database.G023UnauthorizedAccessToITSystems_APP43          // storesDataFor APP43RelationalDatabaseSystems_R2
+
+    # IND32_A3RegularChecksAndExceptionsForExistingOTRemoteMaintenanceAccess_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_IND32,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND32,
+         G040DenialOfService_IND32
+
+    # IND32_A4BindingRegulationOfOTRemoteMaintenanceByThirdParties_B [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND32
+
+    # IND32_A5InternalCoordinationForOTRemoteMaintenanceWithOfficeAndBuildingIT_B [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND32,
+         G040DenialOfService_IND32
+
+    # IND32_A6SecuringAllRemoteMaintenanceAccessToOT_B [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_IND32,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND32
+
+    # IND32_A7TechnicalDecouplingOfAccess_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_IND32,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND32
+
+    # IND32_A8ExplicitApprovalOfEveryOTRemoteMaintenanceSession_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_IND32,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND32
+
+    # IND32_A9SecureExchangeOfFilesInvolvedInOTRemoteMaintenance_S [Bernoulli(0.5)]
+      -> G039Malware_IND32,
+         G043AttackWithSpeciallyCraftedMessages_IND32
+
+    # IND32_A10ObservationAndControlOfOTRemoteMaintenanceSessions_S [Bernoulli(0.5)]
+      -> G041Sabotage_IND32
+
+    # IND32_A11CentralManagementOFAllUserAccountsForOTRemoteMaintenance_S [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND32
+
+    # IND32_A12DedicatedOTRemoteMaintenanceSolution_H [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_IND32,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_IND32
+  }
+}

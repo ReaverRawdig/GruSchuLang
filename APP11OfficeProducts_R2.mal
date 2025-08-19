@@ -1,0 +1,24 @@
+category Application {
+  asset APP11OfficeProducts_R2 {
+    | G021ManipulationOfHardwareOrSoftware_APP11 [Exponential(0.1)]
+      -> Compromised
+    | G039Malware_APP11 [Exponential(0.1)]
+      -> Compromised
+    | Compromised
+    -> webapp.G023UnauthorizedAccessToITSystems_APP31,
+        fileserver.G039Malware_APP33,
+        client.G039Malware_SYS21,
+        emailserver.G039Malware_APP53
+
+    # APP11_A2LimitingActiveContent_B [Bernoulli(0.5)]
+      -> G039Malware_APP11
+    # APP11_A3SecureOpeningOfDocuments_B [Bernoulli(0.5)]
+      -> G039Malware_APP11
+    # APP11_A6TestingNewVersions_S [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_APP11
+    # APP11_A11_ControlledUseOfExtensions_SR [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_APP11
+    # APP11_A13_UseOfViewerFeatures_S [Bernoulli(0.5)]
+      -> G039Malware_APP11
+  }
+}

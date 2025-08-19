@@ -1,0 +1,42 @@
+category Application {
+  asset APP32WebServers_R2 {
+    | G021ManipulationOfHardwareOrSoftware_APP32 [Exponential(0.1)]
+      -> Compromised
+    | G023UnauthorizedAccessToITSystems_APP32 [Exponential(0.1)]
+      -> Compromised
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP32 [Exponential(0.1)]
+      -> Compromised
+    | G039Malware_APP32 [Exponential(0.1)]
+      -> Compromised
+    | G040DenialOfService_APP32 [Exponential(0.1)]
+      -> Compromised
+
+    | Compromised
+      -> fileserver.G039Malware_APP33,
+         database.G023UnauthorizedAccessToITSystems_APP43,
+         icscomponent.G023UnauthorizedAccessToITSystems_IND21,
+         client.G023UnauthorizedAccessToITSystems_SYS21,
+         vpn.G023UnauthorizedAccessToITSystems_NET33
+
+    # APP32_A1SecureWebServerConfiguration_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_APP32,
+         G023UnauthorizedAccessToITSystems_APP32
+
+    # APP32_A2ProtectionOfWebServerFiles_B [Bernoulli(0.5)]
+      -> G021ManipulationOfHardwareOrSoftware_APP32,
+         G023UnauthorizedAccessToITSystems_APP32
+
+    # APP32_A4LoggingOfEvents_B [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP32
+
+    # APP32_A5Authentication__B_1 [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP32,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP32
+
+    # APP32_A16PenetrationTestingAndAuditing_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_APP32
+
+    # APP32_A18ProtectionAgainstDOSAttacks_H_1 [Bernoulli(0.5)]
+      -> G040DenialOfService_APP32
+  }
+}

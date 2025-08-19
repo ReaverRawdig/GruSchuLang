@@ -1,0 +1,45 @@
+category Application {
+  abstract asset APP53GeneralEmailClientsAndServers_R2 {
+    // Attack steps with TTCs
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP53 [Exponential(0.1)]
+      -> Compromised
+    | G036IdentityTheft_APP53 [Exponential(0.1)]
+      -> Compromised
+    | G039Malware_APP53 [Exponential(0.1)]
+      -> Compromised
+    | G040DenialOfService_APP53 [Exponential(0.1)]
+      -> Compromised
+    | G042SocialEngineering_APP53 [Exponential(0.1)]
+      -> Compromised
+
+    // Cross-asset propagation via Compromised
+    | Compromised
+      -> webapp.G023UnauthorizedAccessToITSystems_APP31,
+         browser.G039Malware_APP12,
+         client.G039Malware_SYS21,
+         exchange.G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP52
+
+    // Defenses with probabilities
+    # APP53_A1SecureConfigurationOfEmailClients_B [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_APP53,
+         G039Malware_APP53
+
+    # APP53_A2SecureOperationOfEmailServers_B [Bernoulli(0.5)]
+      -> G040DenialOfService_APP53
+
+    # APP53_A4SpamAndVirusProtectionOnEmailServers_B [Bernoulli(0.5)]
+      -> G039Malware_APP53
+
+    # APP53_A7USerTrainingOnTheSecurityMechanismsOfEmailClients_S [Bernoulli(0.5)]
+      -> G036IdentityTheft_APP53,
+         G039Malware_APP53,
+         G042SocialEngineering_APP53
+
+    # APP53_A8TrainingUsersToDealWithSpam_S [Bernoulli(0.5)]
+      -> G039Malware_APP53
+
+    # APP53_A9ExtendedSecuritySafeguardsOnEmailServers_S [Bernoulli(0.5)]
+      -> G036IdentityTheft_APP53,
+         G042SocialEngineering_APP53
+  }
+}

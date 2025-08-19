@@ -1,0 +1,40 @@
+category System {
+  asset SYS223Windows10Clients_R2 extends SYS21GeneralClient_R2 {
+    | G023UnauthorizedAccessToITSystems_SYS223 [Exponential(0.1)]
+      -> Compromised
+    | G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS223 [Exponential(0.1)]
+      -> Compromised
+    | G036IdentityTheft_SYS223 [Exponential(0.1)]
+      -> Compromised
+    | G039Malware_SYS223 [Exponential(0.1)]
+      -> Compromised
+
+    | Compromised
+      -> emailserver.G039Malware_APP53,                          // abuse Outlook/Exchange integration
+         win8clientTarget.G023UnauthorizedAccessToITSystems_SYS222,  // RDP or lateral movement to Win8.1 clients
+         win10clientTarget.G023UnauthorizedAccessToITSystems_SYS223 // RDP or lateral movement to Win10 clients
+
+    # SYS223_A5ProtectionAgainstMalwareInWindows10_B [Bernoulli(0.5)]
+      -> G039Malware_SYS223
+    # SYS223_A9SecureCentralAuthenticationOfWindowsNetworks_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS223,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS223
+    # SYS223_A12FileAndShareAuthorisationInWindows10_S [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS223
+    # SYS223_A17NoStorageOfDataForAutomaticLogin_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS223,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS223
+    # SYS223_A18UseOfWindowsRemoteSupport_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS223,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS223
+    # SYS223_A19SecurityDuringRemoteAccessUsingRDP_S [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS223,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS223
+    # SYS223_A22UseOfWindowsPowershell_H [Bernoulli(0.5)]
+      -> G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS223
+    # SYS223_A25HandlingRemoteAccessFeaturesOfConnectedUserExperienceAndTelemetry_H [Bernoulli(0.5)]
+      -> G023UnauthorizedAccessToITSystems_SYS223,
+         G030UnauthorizedUseOrAdministrationOfDevicesAndSystems_SYS223,
+         G036IdentityTheft_SYS223
+  }
+}

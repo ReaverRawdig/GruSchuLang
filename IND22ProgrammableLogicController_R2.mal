@@ -1,0 +1,22 @@
+category Industrial {
+  asset IND22ProgrammableLogicController_R2 extends IND21GeneralICSComponents_R2 {
+    | G021ManipulationHardwareSoftware_IND22 [Exponential(0.1)]
+      -> Compromised
+    | G023UnauthorizedAccessToITSystems_IND22 [Exponential(0.1)]
+      -> Compromised
+    | G041Sabotage_IND22 [Exponential(0.1)]
+      -> Compromised
+
+    | Compromised
+      -> icscomponent.G023UnauthorizedAccessToITSystems_IND21
+
+    # IND22_A1ExtendedSystemDocumentationForProgrammableLogicControllers_S [Bernoulli(0.5)]
+      -> G021ManipulationHardwareSoftware_IND22,
+         G023UnauthorizedAccessToITSystems_IND22,
+         G041Sabotage_IND22
+
+    # IND22_A3TimeSyncronisation_S [Bernoulli(0.5)]
+      -> G021ManipulationHardwareSoftware_IND22,
+         G023UnauthorizedAccessToITSystems_IND22
+  }
+}
